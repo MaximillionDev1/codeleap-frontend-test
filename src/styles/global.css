@@ -1,0 +1,346 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Roboto', sans-serif;
+  background-color: #dddddd;
+  color: #000000;
+  min-height: 100vh;
+}
+
+/* ── Overlay for modals ── */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+/* ── Shared modal card ── */
+.modal {
+  background: #fff;
+  border-radius: 16px;
+  padding: 24px;
+  width: 100%;
+  max-width: 500px;
+  margin: 0 16px;
+}
+
+.modal__title {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 24px;
+}
+
+/* ── Form elements ── */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 16px;
+}
+
+.field label {
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.field input,
+.field textarea {
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+  resize: vertical;
+  transition: border-color 0.15s;
+}
+
+.field input:focus,
+.field textarea:focus {
+  border-color: #7695EC;
+}
+
+.field textarea {
+  min-height: 74px;
+}
+
+/* ── Buttons ── */
+.btn {
+  border: none;
+  border-radius: 8px;
+  padding: 8px 24px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn--primary {
+  background: #7695EC;
+  color: #fff;
+}
+
+.btn--primary:hover:not(:disabled) {
+  opacity: 0.85;
+}
+
+.btn--danger {
+  background: #FF5151;
+  color: #fff;
+}
+
+.btn--danger:hover:not(:disabled) {
+  opacity: 0.85;
+}
+
+.btn--outline {
+  background: transparent;
+  color: #000;
+  border: 1px solid #999;
+}
+
+.btn--outline:hover:not(:disabled) {
+  background: #f5f5f5;
+}
+
+.modal__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+/* ── App layout ── */
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ── Top nav bar ── */
+.navbar {
+  width: 100%;
+  max-width: 800px;
+  background: #7695EC;
+  padding: 0 24px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+}
+
+.navbar__title {
+  color: #fff;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+/* ── Posts container ── */
+.posts-wrapper {
+  width: 100%;
+  max-width: 800px;
+  background: #fff;
+  min-height: calc(100vh - 56px);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ── Create post form ── */
+.create-form {
+  border: 1px solid #ccc;
+  border-radius: 16px;
+  padding: 24px;
+}
+
+.create-form__title {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 24px;
+}
+
+.create-form__actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+
+/* ── Post card ── */
+.post-card {
+  border: 1px solid #ccc;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.post-card__header {
+  background: #7695EC;
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.post-card__header-title {
+  color: #fff;
+  font-size: 22px;
+  font-weight: 700;
+  flex: 1;
+  margin-right: 12px;
+  word-break: break-word;
+}
+
+.post-card__actions {
+  display: flex;
+  gap: 12px;
+}
+
+.post-card__icon-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  opacity: 0.9;
+  transition: opacity 0.15s;
+}
+
+.post-card__icon-btn:hover {
+  opacity: 0.6;
+}
+
+.post-card__icon-btn svg {
+  width: 20px;
+  height: 20px;
+  stroke: #fff;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.post-card__body {
+  padding: 16px 24px;
+}
+
+.post-card__meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.post-card__username {
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.post-card__date {
+  color: #777;
+  font-size: 14px;
+}
+
+.post-card__content {
+  font-size: 18px;
+  color: #000;
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+/* ── Loading / Empty state ── */
+.status-msg {
+  text-align: center;
+  color: #777;
+  padding: 32px 0;
+  font-size: 16px;
+}
+
+/* ── Inline error banner ── */
+.error-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: #fff1f1;
+  border: 1px solid #ffcaca;
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-size: 14px;
+  color: #cc0000;
+}
+
+.error-banner__dismiss {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  color: #cc0000;
+  padding: 0 4px;
+  line-height: 1;
+  flex-shrink: 0;
+  opacity: 0.7;
+  transition: opacity 0.15s;
+}
+
+.error-banner__dismiss:hover {
+  opacity: 1;
+}
+
+/* ── Modal inline error (shown below fields, above actions) ── */
+.modal__error {
+  font-size: 13px;
+  color: #cc0000;
+  margin-top: 8px;
+  padding: 8px 12px;
+  background: #fff1f1;
+  border-radius: 6px;
+  border: 1px solid #ffcaca;
+}
+
+/* ── Signup modal specifics ── */
+.signup-subtitle {
+  font-size: 16px;
+  color: #000;
+  margin-bottom: 24px;
+}
+
+/* ── Subtle loading spinner on status-msg ── */
+.status-msg--loading::before {
+  content: '';
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid #ccc;
+  border-top-color: #7695EC;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  margin-right: 8px;
+  vertical-align: middle;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Post card hover elevation ── */
+.post-card {
+  transition: box-shadow 0.15s;
+}
+
+.post-card:hover {
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
